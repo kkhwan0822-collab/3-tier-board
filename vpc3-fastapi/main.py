@@ -31,7 +31,7 @@ async def guest():
     conn = get_db()
     try:
         with conn.cursor() as cursor:
-            sql = "SELECT idx, user_name, user_password, content, created_at FROM guest ORDER BY idx DESC"
+            sql = "SELECT idx, user_name, content, created_at FROM guest ORDER BY idx DESC"
             cursor.execute(sql)
             return {"status": "success", "data": cursor.fetchall()}
     finally:
