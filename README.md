@@ -53,14 +53,6 @@ RDS Proxy가 Secrets Manager의 DB 자격 증명을 읽지 못해 연결이 계�
 
 `/board`로 요청해도 계속 기본 규칙(Nginx 대상 그룹)으로 라우팅됨. ALB 리스너 규칙은 숫자가 낮을수록 먼저 평가되는데 `/board` 규칙이 기본 규칙(`/`)보다 뒤에 있었음. → `/board` 규칙을 우선순위 1번, `/`를 2번으로 조정해 해결
 
-### 3) FastAPI 대상 그룹 unhealthy
-
-FastAPI 대상 그룹의 상태 검사가 기본 경로(`/`)로 되어 있는데 FastAPI에는 `/` 경로가 없어 404를 반환하며 unhealthy 발생. → 상태 검사 경로를 실제 API 경로(VPC-1 `/board`, VPC-3 `/guest`)로 바꿔 해결
-
-### 4) 한글 깨짐
-
-Nginx로 서빙한 HTML과 API 응답의 한글이 깨짐. Nginx 기본 설정에 charset이 지정되어 있지 않았음. → `/etc/nginx/conf.d/charset.conf`에 `charset utf-8;`을 추가해 해결
-
 ## 결과
 
 | 주소 | 내용 |
